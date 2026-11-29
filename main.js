@@ -105,7 +105,7 @@
   const section = $('#selected-work');
   if (section) {
     const views = { general: $('.view--general', section), designers: $('.view--designers', section) };
-    const href = p => p.link ? `href="${esc(p.link)}" target="_blank" rel="noopener"` : 'href="#"';
+    const href = p => !p.link ? 'href="#"' : /^https?:/i.test(p.link) ? `href="${esc(p.link)}" target="_blank" rel="noopener"` : `href="${esc(p.link)}"`;
     const num = i => String(i + 1).padStart(2, '0');
     const meta = p => [p.client, p.year].filter(Boolean).map(esc).join(' · ');
     const tags = (p, n, tag = 'li') => (p.tags || []).slice(0, n).map(t => `<${tag} class="chip">${esc(t)}</${tag}>`).join('');
@@ -415,7 +415,7 @@
   /* ================= WORK ================= */
   if (document.body.classList.contains('page-work')) {
     const list = $('[data-c="work_list"]');
-    const href = p => p.link ? `href="${esc(p.link)}" target="_blank" rel="noopener"` : 'href="#"';
+    const href = p => !p.link ? 'href="#"' : /^https?:/i.test(p.link) ? `href="${esc(p.link)}" target="_blank" rel="noopener"` : `href="${esc(p.link)}"`;
     const plain = s => String(s || '').replace(/\*/g, '');
     let all = [], filter = 'all', newest = true;
     const card = (p, i, grid) => {
@@ -528,6 +528,17 @@
       msg.classList.add('is-ok');
       msg.textContent = 'Opening your email app with the message ready to send ✓';
     });
+  }
+
+  /* ================= CASE STUDY: highlight the route stop for the section in view ================= */
+  const route = $$('.cs-route__line a');
+  if (route.length && 'IntersectionObserver' in window) {
+    const byId = Object.fromEntries(route.map(a => [a.getAttribute('href').slice(1), a]));
+    const ro = new IntersectionObserver(es => es.forEach(e => {
+      if (!e.isIntersecting) return;
+      route.forEach(a => a.classList.toggle('is-on', a === byId[e.target.id]));
+    }), { rootMargin: '-45% 0px -50% 0px' });
+    Object.keys(byId).forEach(id => { const el = document.getElementById(id); if (el) ro.observe(el); });
   }
 
   load('links').then(renderLinks);
