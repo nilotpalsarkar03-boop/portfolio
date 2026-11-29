@@ -1,120 +1,120 @@
 {
   "projects": [
     {
+      "card_label": "Land Planing",
+      "work_label": "crop protection",
+      "summary": "Introducing agricultural ecosystem with crop-protection service that supports farmers in making informed cultivation decisions & planning their agricultural activities",
+      "client": "Graduation Project",
+      "card_image": "/assets/img/project-01-crop-protection.jpg",
       "visible": true,
+      "note": "lorem ipsum, my favourite",
+      "status": "Working",
       "role": "",
       "cover": "/assets/img/home-featured-01.jpg",
-      "note": "lorem ipsum, my favourite",
-      "link": "",
       "title": "Intervening Agricultural Crop Protection",
-      "client": "Graduation Project",
-      "year": "2026",
       "tags": [
         "Serviece",
         "User journey",
         "Stackholder"
       ],
-      "summary": "Introducing agricultural ecosystem with crop-protection service that supports farmers in making informed cultivation decisions & planning their agricultural activities",
-      "card_image": "/assets/img/project-01-crop-protection.jpg",
-      "card_label": "Land Planing",
+      "link": "",
       "categories": [
         "service"
       ],
-      "status": "Working",
-      "work_label": "crop protection",
+      "year": "2026",
       "show_on_home": true
     },
     {
+      "card_label": "Group project",
+      "work_label": "Group project",
+      "summary": "Approachable solution that help student who are experiencing lack of  understanding in Alphabets in lower grads classes.",
+      "card_image": "/assets/img/project-02-game-design.jpg",
       "visible": true,
+      "note": "",
       "role": "",
       "cover": "/assets/img/project-02-game-design.jpg",
-      "note": "",
-      "link": "",
       "title": "Digital game design in school for elementary kids",
-      "year": "2025",
       "tags": [
         "Game design",
         "Unity",
         "Research"
       ],
-      "summary": "Approachable solution that help student who are experiencing lack of  understanding in Alphabets in lower grads classes.",
-      "card_image": "/assets/img/project-02-game-design.jpg",
-      "card_label": "Group project",
+      "link": "",
       "categories": [
         "mobile"
       ],
-      "work_label": "Group project",
+      "year": "2025",
       "show_on_home": true
     },
     {
+      "card_label": "iNTERNSHIP",
+      "work_label": "iNTERNSHIP",
+      "summary": "Intuitive and consistent user interface for the platform's core engineering workflows",
+      "card_image": "/assets/img/project-03-adas.jpg",
       "visible": true,
+      "note": "",
+      "status": "Coming Soon",
       "role": "",
       "cover": "/assets/img/project-03-adas.jpg",
-      "note": "",
-      "link": "",
       "title": "System Design & Complex System in Autonomous -Driving ADAS",
-      "year": "2026",
       "tags": [
         "System design",
         "ADAS",
         "Complex ui"
       ],
-      "summary": "Intuitive and consistent user interface for the platform's core engineering workflows",
-      "card_image": "/assets/img/project-03-adas.jpg",
-      "card_label": "iNTERNSHIP",
+      "link": "",
       "categories": [
         "web"
       ],
-      "status": "Coming Soon",
-      "work_label": "iNTERNSHIP",
+      "year": "2026",
       "show_on_home": true
     },
     {
+      "card_label": "Brushing rinsing floshing",
+      "work_label": "Service design",
+      "summary": "Brushing is not taking care , information design intervening in daily life usages of human ",
+      "work_title": "Service intervention in oral hygiene",
+      "card_image": "/assets/img/project-04-oral-care.jpg",
       "visible": true,
+      "note": "",
       "role": "",
       "cover": "/assets/img/project-04-oral-care.jpg",
-      "note": "",
-      "link": "",
       "title": "*/Oral_Care* is very important in India.  But do we care?",
-      "year": "2026",
       "tags": [
         "Intraction",
         "Information",
         "User study"
       ],
-      "summary": "Brushing is not taking care , information design intervening in daily life usages of human ",
-      "card_image": "/assets/img/project-04-oral-care.jpg",
-      "card_label": "Brushing rinsing floshing",
+      "link": "",
       "categories": [
         "service"
       ],
-      "work_title": "Service intervention in oral hygiene",
-      "work_label": "Service design",
+      "year": "2026",
       "show_on_home": true
     },
     {
-      "visible": true,
-      "show_on_home": false,
-      "title": "Intervening the fraud refund process and centralizing it",
+      "card_style": "pink",
+      "card_label": "System design",
+      "work_label": "System design",
+      "summary": "Designing  service intervention in oral care and understanding the need of informed decision making.",
       "client": "",
-      "year": "2026",
+      "card_image": "/assets/uploads/00-behance-thumbnail.jpg",
+      "visible": true,
+      "note": "",
       "role": "",
+      "cover": "/assets/uploads/00-behance-thumbnail.jpg",
+      "title": "Intervening the fraud refund process and centralizing it",
       "tags": [
         "System",
         "interface design",
         "UX research"
       ],
-      "summary": "Designing  service intervention in oral care and understanding the need of informed decision making.",
-      "cover": "/assets/img/project-05-refund-laptop.png",
-      "card_image": "/assets/img/project-05-refund-laptop.png",
-      "card_label": "System design",
-      "work_label": "System design",
-      "card_style": "pink",
+      "link": "",
       "categories": [
         "web"
       ],
-      "note": "",
-      "link": ""
+      "year": "2026",
+      "show_on_home": false
     }
   ]
 }
