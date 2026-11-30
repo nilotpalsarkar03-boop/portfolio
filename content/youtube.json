@@ -26,6 +26,15 @@
       "description": "This 2D animated short follows two roommates who share everything: a room, a washroom mirror, morning walks and meals in the canteen.",
       "meta": "20 Nov 2026",
       "duration": "1:24"
+    },
+    {
+      "visible": true,
+      "link": "https://youtu.be/IMRp0bnSekM",
+      "title": " trust.io: Stop fake returns at the door | 1-minute product intro",
+      "description": "Every day, a fake return gets accepted at someone's door. trust.io is a seller dashboard that scores every return request, so the decision happens before pickup and not on the doorstep.",
+      "duration": "",
+      "thumbnail": "/assets/uploads/yt-thumbnail-trust-io-intro.png",
+      "meta": "Nov 30, 2026"
     }
   ]
 }
