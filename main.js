@@ -7,6 +7,10 @@
   const rich = s => esc(s).replace(/\*(.+?)\*/g, '<span class="rani">$1</span>');
   const $all = k => $$(`[data-c="${k}"]`);
   const onErr = 'onerror="this.hidden=true"';
+  // where a project shows: work cards, the Other work list, both, or hidden
+  const sec = p => p.visible === false ? 'hidden' : (p.section || 'work');
+  const onCards = p => ['work', 'both'].includes(sec(p));
+  const onList = p => ['other', 'both'].includes(sec(p));
 
   /* ---------- 1. Blueprint grid lines (12-col on the 1440 frame) ---------- */
   const colW = (1440 - 160 - 11 * 24) / 12;
@@ -112,7 +116,7 @@
     const plain = s => String(s || '').replace(/\*/g, '');
 
     function renderProjects(list) {
-      const ps = (list || []).filter(p => p.visible !== false && p.show_on_home !== false).slice(0, 6);
+      const ps = (list || []).filter(p => onCards(p) && p.show_on_home !== false).slice(0, 6);
       if (!ps.length) return;
       const years = ps.map(p => p.year).filter(Boolean).sort();
       const countText = `${ps.length} project${ps.length > 1 ? 's' : ''}${years.length ? ' · ' + years[years.length - 1] : ''}`;
@@ -441,18 +445,16 @@
       let ps = all.map((p, n) => ({ ...p, _n: n })).filter(p => filter === 'all' || (p.categories || []).includes(filter));
       if (!newest) ps.reverse();
       if (!ps.length) { list.innerHTML = `<div class="wempty"><p class="hand">nothing here yet — this shelf is still empty</p><p class="label-s muted">try another filter</p></div>`; return; }
-      let html = '', i = 0;
-      html += card(ps[0], 0, false); i = 1;
-      while (i < ps.length) {
-        if (i + 1 < ps.length) { html += `<div class="pgrid">${card(ps[i], i, true)}${card(ps[i + 1], i + 1, true)}</div>`; i += 2; }
-        else { html += card(ps[i], i, false); i++; }
-      }
+      let html = '';
+      for (let i = 0; i < ps.length; i += 2) html += `<div class="pgrid">${card(ps[i], i, true)}${ps[i + 1] ? card(ps[i + 1], i + 1, true) : ''}</div>`;
       list.innerHTML = html;
       $$('.pcard', list).forEach((el, k) => { el.style.setProperty('--d', (k * .06) + 's'); el.classList.add('is-enter'); });
       arrows(list);
     }
     load('projects').then(d => {
-      all = ((d && d.projects) || []).filter(p => p.visible !== false);
+      const every = (d && d.projects) || [];
+      all = every.filter(onCards);
+      renderOther(every.filter(onList));
       const years = all.map(p => +p.year).filter(Boolean);
       $all('work_count').forEach(el => el.textContent = all.length);
       if (years.length) $all('work_meta').forEach(el => el.textContent = `${all.length} project${all.length > 1 ? 's' : ''} · ${Math.min(...years)} — ${Math.max(...years)}`);
@@ -470,16 +472,35 @@
       sort.classList.toggle('is-flip', !newest);
       renderWork();
     });
-    load('other-work').then(d => {
-      const items = ((d && d.items) || []).filter(x => x.title);
+    function renderOther(items) {
+      items = items.filter(x => x.title);
       if (!items.length) return;
-      $('[data-c="other_list"]').innerHTML = items.map(x => `
-        <${x.link ? `a href="${esc(x.link)}" target="_blank" rel="noopener"` : 'div'} class="lrow fade"${x.preview ? ` data-preview="${esc(x.preview)}"` : ''}><p class="label-s muted lrow__left">${esc(x.year)}</p><h3 class="lrow__title">${esc(x.title)}</h3><p class="body-m secondary lrow__desc">${esc(x.description)}</p><p class="label-m accent lrow__right">${esc(x.label || '')}</p></${x.link ? 'a' : 'div'}>`).join('');
+      const ext = u => `href="${esc(u)}" target="_blank" rel="noopener"`;
+      $('[data-c="other_list"]').innerHTML = items.map(x => {
+        const cs = x.link, out = x.external_link;
+        const one = (cs ? 1 : 0) + (out ? 1 : 0) === 1;
+        const host = out ? (/behance/i.test(out) ? 'Behance' : /youtu/i.test(out) ? 'YouTube' : /figma/i.test(out) ? 'Figma' : 'Open') : '';
+        const right = one ? esc(cs ? 'Case study →' : host + ' ↗')
+          : cs ? `<a class="lrow__lnk" href="${esc(cs)}">Case study →</a><a class="lrow__lnk" ${ext(out)}>${host} ↗</a>`
+          : esc(x.other_label || '');
+        const tag = one ? `a ${cs ? `href="${esc(cs)}"` : ext(out)}` : 'div';
+        return `
+        <${tag} class="lrow fade"${x.preview ? ` data-preview="${esc(x.preview)}"` : ''}><p class="label-s muted lrow__left">${esc(x.year)}</p><h3 class="lrow__title">${rich(x.other_title || x.title)}</h3><p class="body-m secondary lrow__desc">${esc(x.other_description || x.summary || '')}</p><p class="label-m accent lrow__right">${right}</p></${tag.split(' ')[0]}>`;
+      }).join('');
       $('#other-work').hidden = false;
       reveal($('#other-work'));
       hoverPreview($('[data-c="other_list"]'));
-    });
+    }
   }
+
+  /* case study film: swap the poster for the YouTube player on click */
+  $$('.cs-film__play').forEach(b => b.addEventListener('click', () => {
+    const id = b.dataset.yt, f = document.createElement('iframe');
+    f.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&modestbranding=1`;
+    f.title = b.getAttribute('aria-label').replace('Play the film: ', '');
+    f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true;
+    b.replaceWith(f);
+  }));
 
   /* floating hover preview (desktop pointers only) */
   function hoverPreview(root) {

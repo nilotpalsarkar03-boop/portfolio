@@ -31,48 +31,36 @@ collections:
         label: Projects
         file: content/projects.json
         fields:
-          - label: Projects (the first one is the big featured project; drag to reorder)
+          - label: "Projects — one list for everything. Use “Where to show” to move a project between the Work cards and the Other work list, or hide it. Drag to reorder. To delete a project, open it and press the × on its top-right."
             name: projects
             widget: list
-            max: 12
-            summary: "{{fields.title}} — {{fields.year}}"
+            max: 30
+            summary: "{{fields.title}} — {{fields.year}} · {{fields.section}}"
             collapsed: true
             fields:
-              - { label: Show on website, name: visible, widget: boolean, default: true }
-              - { label: Show on the home page too, name: show_on_home, widget: boolean, default: true, hint: "Off = only on the Work page" }
+              - { label: Where to show, name: section, widget: select, default: work, options: [{ label: "Work page — project card", value: work }, { label: "Work page — Other work list", value: other }, { label: "Both (card + Other work list)", value: both }, { label: "Hidden (not on the website)", value: hidden }], hint: "Hidden keeps it saved here but removes it from every page" }
+              - { label: Show on the home page too, name: show_on_home, widget: boolean, default: true, hint: "Only for projects shown as a card. Off = only on the Work page" }
               - { label: Title, name: title, widget: string, hint: "Wrap words in *stars* to colour them pink, e.g. */Oral_Care* is very important" }
               - { label: Client, name: client, widget: string, required: false, hint: "e.g. Freelance, CIT Kokrajhar, Personal" }
               - { label: Year, name: year, widget: string, default: "2026" }
               - { label: Your role, name: role, widget: string, required: false, hint: "e.g. UX research, UI design, frontend" }
               - { label: Tags, name: tags, widget: list, allow_add: true, hint: "Up to 3 short tags, separated by commas", required: false }
               - { label: Short summary (1–2 sentences), name: summary, widget: text }
+              - { label: Case study page link, name: link, widget: string, required: false, hint: "Your own case-study page, e.g. /trust-io or /degree-film. Cards and the Other work row open this." }
+              - { label: Outside link (optional), name: external_link, widget: string, required: false, hint: "Behance / YouTube / Figma link. Shown as “Behance ↗” in the Other work row and opens in a new tab." }
               - { label: Cover image (For general view), name: cover, widget: image, required: false, hint: "Shown in the tilted sticker (first project) and the hover preview of the list" }
-              - { label: Card image (For designers view), name: card_image, widget: image, required: false, hint: "Wide photo for the big project card, about 1600 × 1000 px" }
+              - { label: Card image (For designers view), name: card_image, widget: image, required: false, hint: "Photo for the project card, about 1600 × 1000 px" }
               - { label: Card image label, name: card_label, widget: string, required: false, hint: "Tiny pink label at the bottom of the card photo, e.g. Land planning" }
-              - { label: Work page — title (optional), name: work_title, widget: string, required: false, hint: "Only if the Work page should use a different title" }
+              - { label: Work page — title (optional), name: work_title, widget: string, required: false, hint: "Only if the Work page card should use a different title" }
               - { label: Work page — image label (optional), name: work_label, widget: string, required: false }
               - { label: Status chip (optional), name: status, widget: string, required: false, hint: "Pink chip before the tags, e.g. Working, Coming soon" }
-              - { label: Work page filters, name: categories, widget: select, multiple: true, required: false, options: [{ label: Service design, value: service }, { label: Mobile, value: mobile }, { label: Web, value: web }, { label: Branding, value: branding }] }
+              - { label: Work page filters, name: categories, widget: select, multiple: true, required: false, options: [{ label: Service design, value: service }, { label: Mobile, value: mobile }, { label: Web, value: web }, { label: Branding, value: branding }, { label: Motion, value: motion }] }
               - { label: Card background, name: card_style, widget: select, required: false, default: normal, options: [{ label: Normal, value: normal }, { label: Pink glow (for transparent PNG mockups), value: pink }] }
-              - { label: Handwritten note (optional), name: note, widget: string, required: false, hint: "Shown next to the featured project, e.g. 'my favourite'" }
-              - { label: Case study link (optional), name: link, widget: string, required: false, hint: "A Behance / Figma / PDF link until case-study pages are ready" }
-
-      - name: other_work
-        label: Other work (Work page list)
-        file: content/other-work.json
-        fields:
-          - label: Smaller projects & experiments (the section stays hidden until you add one)
-            name: items
-            widget: list
-            summary: "{{fields.title}} — {{fields.year}}"
-            collapsed: true
-            fields:
-              - { label: Year, name: year, widget: string, default: "2026" }
-              - { label: Title, name: title, widget: string }
-              - { label: Short description, name: description, widget: text }
-              - { label: Label (right side), name: label, widget: string, required: false, hint: "e.g. Poster, App, Motion" }
-              - { label: Link (optional), name: link, widget: string, required: false }
-              - { label: Hover preview (optional), name: preview, widget: file, required: false, hint: "Short silent MP4 (5–10 s, under 1 MB) or a GIF/JPG. Shows beside the cursor when someone hovers this row on desktop." }
+              - { label: Handwritten note (optional), name: note, widget: string, required: false, hint: "Shown next to the featured project on the home page, e.g. 'my favourite'" }
+              - { label: Other work — title (optional), name: other_title, widget: string, required: false, hint: "Only if the Other work row should use a shorter title" }
+              - { label: Other work — description (optional), name: other_description, widget: text, required: false, hint: "Leave empty to use the short summary" }
+              - { label: Other work — right label (optional), name: other_label, widget: string, required: false, hint: "Shown on the right when there are no links, e.g. more, Poster" }
+              - { label: Other work — hover preview (optional), name: preview, widget: file, required: false, hint: "Short silent MP4 (5–10 s, under 1 MB) or a GIF/JPG. Shows beside the cursor when someone hovers the row on desktop." }
 
       - name: stickers
         label: Playground stickers

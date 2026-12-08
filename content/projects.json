@@ -6,7 +6,6 @@
       "summary": "Introducing agricultural ecosystem with crop-protection service that supports farmers in making informed cultivation decisions & planning their agricultural activities",
       "client": "Graduation Project",
       "card_image": "/assets/img/project-01-crop-protection.jpg",
-      "visible": true,
       "note": "lorem ipsum, my favourite",
       "status": "Working",
       "role": "",
@@ -22,14 +21,14 @@
         "service"
       ],
       "year": "2026",
-      "show_on_home": true
+      "show_on_home": true,
+      "section": "work"
     },
     {
       "card_label": "Group project",
       "work_label": "Group project",
       "summary": "Approachable solution that help student who are experiencing lack of  understanding in Alphabets in lower grads classes.",
       "card_image": "/assets/img/project-02-game-design.jpg",
-      "visible": true,
       "note": "",
       "role": "",
       "cover": "/assets/img/project-02-game-design.jpg",
@@ -44,14 +43,14 @@
         "mobile"
       ],
       "year": "2025",
-      "show_on_home": true
+      "show_on_home": true,
+      "section": "work"
     },
     {
       "card_label": "iNTERNSHIP",
       "work_label": "iNTERNSHIP",
       "summary": "Intuitive and consistent user interface for the platform's core engineering workflows",
       "card_image": "/assets/img/project-03-adas.jpg",
-      "visible": true,
       "note": "",
       "status": "Coming Soon",
       "role": "",
@@ -67,7 +66,8 @@
         "web"
       ],
       "year": "2026",
-      "show_on_home": true
+      "show_on_home": true,
+      "section": "work"
     },
     {
       "card_label": "Brushing rinsing floshing",
@@ -75,7 +75,6 @@
       "summary": "Brushing is not taking care , information design intervening in daily life usages of human ",
       "work_title": "Service intervention in oral hygiene",
       "card_image": "/assets/img/project-04-oral-care.jpg",
-      "visible": true,
       "note": "",
       "role": "",
       "cover": "/assets/img/project-04-oral-care.jpg",
@@ -90,7 +89,8 @@
         "service"
       ],
       "year": "2026",
-      "show_on_home": true
+      "show_on_home": true,
+      "section": "work"
     },
     {
       "card_style": "pink",
@@ -99,7 +99,6 @@
       "summary": "A seller dashboard that moves the call on a suspicious return away from the delivery executive and to the seller, before the pickup and with data.",
       "client": "",
       "card_image": "/assets/uploads/00-behance-thumbnail.jpg",
-      "visible": true,
       "note": "",
       "role": "",
       "cover": "/assets/uploads/00-behance-thumbnail.jpg",
@@ -114,7 +113,92 @@
         "web"
       ],
       "year": "2026",
-      "show_on_home": false
+      "show_on_home": false,
+      "section": "work"
+    },
+    {
+      "section": "both",
+      "show_on_home": false,
+      "title": "What will I do with my degree?",
+      "client": "Academic project",
+      "year": "2025",
+      "role": "Script, voice, design, animation",
+      "tags": [
+        "Motion graphics",
+        "Storytelling",
+        "Collage animation"
+      ],
+      "summary": "A 60-second motion graphics self-portrait about a final-year design student who doesn’t know what his graduation project should be — written, voiced, designed and animated by me.",
+      "cover": "/assets/img/svr/svr-01.jpg",
+      "card_image": "/assets/img/svr/svr-01.jpg",
+      "card_label": "motion graphics",
+      "work_label": "motion graphics",
+      "categories": [
+        "motion"
+      ],
+      "card_style": "normal",
+      "link": "/degree-film",
+      "external_link": "https://www.behance.net/gallery/259652311/What-Will-I-Do-With-My-Degree-Motion-Graphics-Film",
+      "other_title": "Motion Graphic",
+      "other_description": "Plan and storyboarded with final motion deliverables .",
+      "other_label": "",
+      "preview": "/assets/img/motion-preview.mp4"
+    },
+    {
+      "section": "other",
+      "show_on_home": false,
+      "title": "Type Face Design",
+      "year": "2024",
+      "summary": "Typeface specially designed for Astigmatism",
+      "other_description": "",
+      "other_label": "More",
+      "external_link": "",
+      "link": "",
+      "preview": "",
+      "tags": [],
+      "categories": []
+    },
+    {
+      "section": "other",
+      "show_on_home": false,
+      "title": "Product Design",
+      "year": "2024",
+      "summary": "Designing a physical product to final branding and product placement",
+      "other_description": "",
+      "other_label": "more",
+      "external_link": "",
+      "link": "",
+      "preview": "",
+      "tags": [],
+      "categories": []
+    },
+    {
+      "section": "other",
+      "show_on_home": false,
+      "title": "Brand Design",
+      "year": "2026",
+      "summary": "Designing the brand's identity, font pairing, color system, and also designing the brand's official website with multiple pages",
+      "other_description": "",
+      "other_label": "more",
+      "external_link": "",
+      "link": "",
+      "preview": "",
+      "tags": [],
+      "categories": []
+    },
+    {
+      "section": "other",
+      "show_on_home": false,
+      "title": "Intraction Design",
+      "year": "2025",
+      "summary": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor.",
+      "other_description": "",
+      "other_label": "more",
+      "external_link": "",
+      "link": "",
+      "preview": "",
+      "tags": [],
+      "categories": []
     }
   ]
 }
