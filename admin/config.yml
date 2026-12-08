@@ -72,6 +72,7 @@ collections:
               - { label: Short description, name: description, widget: text }
               - { label: Label (right side), name: label, widget: string, required: false, hint: "e.g. Poster, App, Motion" }
               - { label: Link (optional), name: link, widget: string, required: false }
+              - { label: Hover preview (optional), name: preview, widget: file, required: false, hint: "Short silent MP4 (5–10 s, under 1 MB) or a GIF/JPG. Shows beside the cursor when someone hovers this row on desktop." }
 
       - name: stickers
         label: Playground stickers

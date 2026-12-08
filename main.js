@@ -474,9 +474,42 @@
       const items = ((d && d.items) || []).filter(x => x.title);
       if (!items.length) return;
       $('[data-c="other_list"]').innerHTML = items.map(x => `
-        <${x.link ? `a href="${esc(x.link)}" target="_blank" rel="noopener"` : 'div'} class="lrow fade"><p class="label-s muted lrow__left">${esc(x.year)}</p><h3 class="lrow__title">${esc(x.title)}</h3><p class="body-m secondary lrow__desc">${esc(x.description)}</p><p class="label-m accent lrow__right">${esc(x.label || '')}</p></${x.link ? 'a' : 'div'}>`).join('');
+        <${x.link ? `a href="${esc(x.link)}" target="_blank" rel="noopener"` : 'div'} class="lrow fade"${x.preview ? ` data-preview="${esc(x.preview)}"` : ''}><p class="label-s muted lrow__left">${esc(x.year)}</p><h3 class="lrow__title">${esc(x.title)}</h3><p class="body-m secondary lrow__desc">${esc(x.description)}</p><p class="label-m accent lrow__right">${esc(x.label || '')}</p></${x.link ? 'a' : 'div'}>`).join('');
       $('#other-work').hidden = false;
       reveal($('#other-work'));
+      hoverPreview($('[data-c="other_list"]'));
+    });
+  }
+
+  /* floating hover preview (desktop pointers only) */
+  function hoverPreview(root) {
+    if (!root || !matchMedia('(hover:hover) and (pointer:fine)').matches) return;
+    const rows = root.querySelectorAll('[data-preview]');
+    if (!rows.length) return;
+    const box = document.createElement('div');
+    box.className = 'hprev'; box.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(box);
+    let x = 0, y = 0, cx = 0, cy = 0, raf = 0, on = false;
+    const tick = () => {
+      cx += (x - cx) * .18; cy += (y - cy) * .18;
+      const tilt = Math.max(-8, Math.min(8, (x - cx) * .15));
+      box.style.transform = `translate(${cx + 24}px,${cy - 90}px) rotate(${tilt - 3}deg)`;
+      raf = on || Math.abs(x - cx) > .5 ? requestAnimationFrame(tick) : 0;
+    };
+    const isVid = s => /\.(mp4|webm|mov)(\?|$)/i.test(s);
+    rows.forEach(r => {
+      const src = r.dataset.preview;
+      r.addEventListener('mouseenter', e => {
+        box.innerHTML = isVid(src)
+          ? `<video src="${src}" muted loop playsinline autoplay preload="auto"></video>`
+          : `<img src="${src}" alt="">`;
+        const v = box.querySelector('video'); if (v) v.play().catch(() => {});
+        x = cx = e.clientX; y = cy = e.clientY;
+        on = true; box.classList.add('is-on');
+        if (!raf) raf = requestAnimationFrame(tick);
+      });
+      r.addEventListener('mousemove', e => { x = e.clientX; y = e.clientY; if (!raf) raf = requestAnimationFrame(tick); });
+      r.addEventListener('mouseleave', () => { on = false; box.classList.remove('is-on'); setTimeout(() => { if (!on) box.innerHTML = ''; }, 250); });
     });
   }
 
