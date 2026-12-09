@@ -900,3 +900,6 @@ a.lrow{color:inherit}
 .cs-film__lbl{position:absolute;left:20px;bottom:18px;background:#fff;color:var(--ink,#141414);padding:6px 12px;border-radius:999px}
 .cs-film__cap{margin-top:20px}
 @media (max-width:560px){.cs-film__btn{width:64px;height:64px;margin:-32px 0 0 -32px;font-size:24px}.cs-film__frame{transform:none;box-shadow:0 0 0 5px #fff,0 16px 40px -20px rgba(20,20,20,.45)}}
+
+/* TRIAL (9 Dec): background grid lines hidden. To bring them back, delete this rule. */
+.bp{display:none}
