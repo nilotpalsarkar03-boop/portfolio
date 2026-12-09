@@ -147,6 +147,23 @@
     {
       "section": "other",
       "show_on_home": false,
+      "title": "One Day, Five Years",
+      "year": "2024",
+      "summary": "Twenty photographs taken over five years in different places, arranged by the clock as if they all happened in one day.",
+      "other_title": "Photography",
+      "other_description": "Twenty photographs from five years, arranged by the clock as if they all happened in one day.",
+      "other_label": "",
+      "external_link": "https://www.behance.net/gallery/259664519/One-Day-Five-Years-Photography",
+      "link": "",
+      "preview": "/assets/img/photography-preview.jpg",
+      "tags": [
+        "Photography"
+      ],
+      "categories": []
+    },
+    {
+      "section": "other",
+      "show_on_home": false,
       "title": "Type Face Design",
       "year": "2024",
       "summary": "Typeface specially designed for Astigmatism",
